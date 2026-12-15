@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulb · Login</title>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body class="login">
+<form method="post" class="box login-form">
+<strong><i></i>BULB / DOOMSDAY</strong>
+<p class="muted">Access key</p>
+<input name="key" type="password" placeholder="Wolf" autofocus required>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<button class="primary" type="submit">Enter</button>
+</form>
+</body></html>

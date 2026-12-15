@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulb · Doomsday</title>
+<link rel="stylesheet" href="/static/theme.css">
+<script defer src="/static/panel.js"></script>
+</head>
+<body>
+<header>
+  <strong><i></i>BULB <b>/</b> DOOMSDAY</strong>
+  <nav>
+    <button data-tab="devices" class="active">Devices</button>
+    <button data-tab="messages">Live SMS</button>
+    <button data-tab="checker">Checker</button>
+    <button data-tab="projects">Firebase</button>
+  </nav>
+  <button id="logout">Sign out</button>
+</header>
+<main>
+<section class="head">
+  <div>
+    <small>OPERATIONS &nbsp;/&nbsp; LIVE FLEET</small>
+    <h1 id="title">Device overview</h1>
+    <div id="sync" role="status">Connecting…</div>
+  </div>
+  <div class="actions">
+    <button id="refresh">↻ Refresh</button>
+    <button id="export">↓ Export online</button>
+    <button class="primary" id="import">+ Import links</button>
+  </div>
+</section>
+<section id="metrics"></section>
+
+<section class="box panel" id="panel-devices">
+  <div class="toolbar">
+    <h2 id="heading">Devices</h2>
+    <div class="subtabs">
+      <button type="button" class="active" data-filter="online">Online</button>
+      <button type="button" data-filter="offline">Offline / dead</button>
+      <button type="button" data-filter="all">All</button>
+    </div>
+    <input type="search" id="search" placeholder="Search number / android id / url" aria-label="Search">
+  </div>
+  <div id="list"></div>
+</section>
+
+<section class="box panel" id="panel-messages" hidden>
+  <div class="toolbar"><h2>Live messages</h2><span class="muted" id="msg-meta"></span></div>
+  <div id="live-list"></div>
+</section>
+
+<section class="box panel" id="panel-checker" hidden>
+  <div class="toolbar"><h2>Firebase live checker</h2><span class="muted">up to 1,000 links</span></div>
+  <div style="padding:18px 22px">
+    <textarea id="check-urls" rows="10" placeholder="Paste Firebase URLs, one per line&#10;https://xxx-default-rtdb.firebaseio.com"></textarea>
+    <div class="actions" style="margin:0 0 14px">
+      <button class="primary" id="run-check">▶ Run checker</button>
+      <button id="copy-report">Copy report</button>
+      <button id="import-live">Import live URLs only</button>
+    </div>
+    <pre id="check-report" class="report"></pre>
+  </div>
+</section>
+
+<section class="box panel" id="panel-projects" hidden>
+  <div class="toolbar">
+    <h2>Firebase sources</h2>
+    <button class="primary" id="prune">Remove dead</button>
+  </div>
+  <div id="fb-list"></div>
+</section>
+</main>
+
+<dialog id="bulk">
+  <form method="dialog"><button>Close</button></form>
+  <h2>Import Firebase links</h2>
+  <p class="muted">Paste up to 1,000 URLs, one per line. Optional: url|||secret</p>
+  <textarea id="urls" rows="9" placeholder="https://example-default-rtdb.firebaseio.com"></textarea>
+  <button class="primary" id="submit">Import</button>
+  <p id="result" role="status"></p>
+</dialog>
+
+<dialog id="detail">
+  <form method="dialog"><button>Close</button></form>
+  <small>MESSAGES · auto 5s</small>
+  <h2 id="name" style="cursor:pointer" title="Click to copy"></h2>
+  <p id="source" class="muted"></p>
+  <div id="history"></div>
+</dialog>
+
+<div id="toast"></div>
+</body></html>
